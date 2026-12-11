@@ -896,19 +896,18 @@ function tolakAksesDanBukaWA(email = "") {
 function cekIzinPengguna(email = "") {
   const tokenAktif = localStorage.getItem(ACTIVATED_TOKEN_KEY);
   const daftarEmailDiizinkan = [
-    // Tambahkan email guru yang sudah Anda beri izin di bawah ini (pakai huruf kecil, pisahkan dengan koma):
+    "ardinyusuf1982@gmail.com",
+    // Tambahkan email guru yang sudah diizinkan di bawah ini (pakai huruf kecil, pisahkan koma):
     // "guru1@gmail.com",
-    // "guru2@gmail.com",
   ];
   const emailBersih = email.trim().toLowerCase();
   const emailTerdaftar = emailBersih && daftarEmailDiizinkan.includes(emailBersih);
 
-  // Lolos jika perangkat sudah diaktivasi tokennya ATAU email guru sudah didaftarkan oleh Anda
   return Boolean(tokenAktif) || Boolean(emailTerdaftar);
 }
 
 window.handlelogin = function (e) {
-  e.preventDefault();
+  if (e) e.preventDefault();
   const email = document.getElementById('login-email').value.trim();
   const pass = document.getElementById('login-password').value.trim();
   if (!email || !pass) return;
@@ -925,11 +924,16 @@ window.handlelogin = function (e) {
 };
 
 window.masukModeDemo = function () {
-  const emailTersimpan = (window.dbData && window.dbData.guru && window.dbData.guru.email) || "";
+  const emailInput = document.getElementById('login-email').value.trim();
+  const emailTersimpan = emailInput || (window.dbData && window.dbData.guru && window.dbData.guru.email) || "";
   if (!cekIzinPengguna(emailTersimpan)) {
     tolakAksesDanBukaWA(emailTersimpan);
     return;
   }
+
+  localStorage.setItem('smpn1_plampang_saved_email', emailTersimpan);
+  enterApplication();
+};
 
   localStorage.setItem('smpn1_plampang_saved_email', emailTersimpan);
   enterApplication();
