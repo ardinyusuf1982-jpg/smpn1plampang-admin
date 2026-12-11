@@ -906,7 +906,7 @@ function cekIzinPengguna(email = "") {
   return Boolean(tokenAktif) || Boolean(emailTerdaftar);
 }
 
-window.handlelogin = function (e) {
+window.handleLogin = function (e) {
   if (e) e.preventDefault();
   const email = document.getElementById('login-email').value.trim();
   const pass = document.getElementById('login-password').value.trim();
@@ -922,6 +922,7 @@ window.handlelogin = function (e) {
   saveDB(window.dbData);
   enterApplication();
 };
+window.handlelogin = window.handleLogin;
 
 window.masukModeDemo = function () {
   const emailInput = document.getElementById('login-email').value.trim();
