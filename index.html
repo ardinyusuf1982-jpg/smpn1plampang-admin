@@ -8,7 +8,7 @@
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
@@ -19,13 +19,12 @@
         extend: {
           colors: {
             navy: {
-              50: '#f0f5fa',
-              100: '#e1ecf5',
-              200: '#b8d2eb',
-              700: '#1d4482',
-              800: '#132f5c',
+              950: '#071326',
               900: '#0c1f3d',
-              950: '#071326'
+              800: '#132f5c',
+              700: '#1d4482',
+              600: '#2557a2',
+              500: '#3b82f6',
             },
             emerald: {
               500: '#10b981',
@@ -34,13 +33,11 @@
             },
             gold: {
               400: '#fbbf24',
-              500: '#d97706',
-              600: '#b45309'
+              500: '#d97706'
             }
           },
           fontFamily: {
             sans: ['Plus Jakarta Sans', 'sans-serif'],
-            arabic: ['Amiri', 'serif']
           }
         }
       }
@@ -53,31 +50,26 @@
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #f8fafc;
     }
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
+    .custom-scrollbar::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
-    ::-webkit-scrollbar-track {
+    .custom-scrollbar::-webkit-scrollbar-track {
       background: #f1f5f9;
     }
-    ::-webkit-scrollbar-thumb {
+    .custom-scrollbar::-webkit-scrollbar-thumb {
       background: #cbd5e1;
       border-radius: 3px;
     }
-    ::-webkit-scrollbar-thumb:hover {
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
-    }
-    @media print {
-      .no-print { display: none !important; }
-      body { background: white; color: black; }
-      .print-area { width: 100%; max-width: 100%; box-shadow: none; border: none; padding: 0; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col md:flex-row">
 
-  <!-- ==================== LOGIN SCREEN ==================== -->
-  <div id="loginScreen" class="flex-1 flex items-center justify-center p-4 min-h-screen bg-gradient-to-br
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="w-full md:w-64 bg-navy-950 text-white flex flex-col min-h-screen shadow-xl z-20 transition-all duration-300">
+    <!-- Brand Header -->
+    <div class="p-5 border-b border-navy
